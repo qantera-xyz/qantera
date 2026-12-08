@@ -28,7 +28,9 @@ This repository (https://github.com/qantera-xyz/qantera) holds the code behind h
   Verification runs on chain through `MLDSAKeyFactory` from
   [mldsa-solidity](https://github.com/skalenetwork/mldsa-solidity) v1.0.0 (MIT). The key can only change through a
   rotation signed by the current key, executed after a 48-hour delay.
-- **Deployment status.** The contracts are not deployed on Robinhood Chain yet. No round has been posted.
+- **Deployment status.** `QanteraOracle` and `MLDSAKeyFactory` are deployed on Robinhood Chain and verified (addresses
+  under Contracts), and the publisher key is registered. When this snapshot was taken no round had been posted yet;
+  https://qantera.xyz/rounds shows the live state.
 - **Trust assumption.** One publisher run by the team signs every round. The contract checks the signature, not the
   truth of the price: a wrong price reported by both sources would still be signed. A second independent publisher is
   planned, not built.
@@ -89,8 +91,11 @@ The site code arrives in a later stage of this repository. Until then, the runni
 
 | Contract | Address | Explorer |
 |---|---|---|
-| `QanteraOracle` | not deployed yet | — |
-| `MLDSAKeyFactory` (mldsa-solidity v1.0.0) | not deployed yet | — |
+| `QanteraOracle` | `0x734f96f2aebbf60ab34f1909f1b4227920889ee8` | [Blockscout](https://robinhoodchain.blockscout.com/address/0x734f96f2aebbf60ab34f1909f1b4227920889ee8?tab=contract) |
+| `MLDSAKeyFactory` (mldsa-solidity v1.0.0) | `0x2c82171651a99b50dbc5011eac0998b05f560cea` | [Blockscout](https://robinhoodchain.blockscout.com/address/0x2c82171651a99b50dbc5011eac0998b05f560cea?tab=contract) |
+
+Both are deployed on Robinhood Chain (chain id 4663) and their source is verified on Blockscout and Sourcify (full
+match).
 
 `QanteraOracle` stores the latest price of each listed token and the root of every accepted round, so any older price
 can be proven with `priceAt`. It has no admin who can write a price, no fee, no upgrade path, and holds no funds. The
