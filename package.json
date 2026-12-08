@@ -1,0 +1,24 @@
+{
+  "name": "qantera",
+  "license": "MIT",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/lib/*.test.ts",
+    "fixtures:mldsa": "node scripts/mldsa-fixtures.mjs",
+    "contracts:artifacts": "node scripts/contracts-artifacts.mjs",
+    "verify-deployment": "node scripts/verify-deployment.mjs"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.4.0",
+    "@noble/post-quantum": "0.7.1",
+    "viem": "2.57.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "tsx": "^4.20.0",
+    "typescript": "^5"
+  }
+}
