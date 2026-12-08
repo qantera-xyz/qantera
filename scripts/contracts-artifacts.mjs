@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Copies ABIs and creation bytecode from the forge build (contracts/out) into src/lib/contracts/ for the site, the
-// publisher and the local-only /deploy page. Run after `forge build` in contracts/.
+// publisher, the local deploy script and verify-deployment. Run after `forge build` in contracts/.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

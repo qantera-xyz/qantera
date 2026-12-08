@@ -16,21 +16,21 @@ This repository (https://github.com/qantera-xyz/qantera) holds the code behind h
 - **Published in stages.** This repository is released in parts, one part at a time, each one complete enough to install
   and test on its own. In it now: the contracts with their Foundry tests, the ML-DSA test fixtures and signing helper,
   the Merkle tree and round format, and the `verify-deployment` script. Not in it yet: the publisher program that
-  builds, signs and sends rounds (it does not run yet; it starts after the contracts are deployed); the website
-  foundation: layout, header and footer, the wallet dialog, the home page with the live board, and the `/api/board`,
-  `/api/health` and `/api/rpc` routes; the `/rounds` and `/asset/[symbol]` pages with the `/api/rounds` and
-  `/api/asset/[symbol]` routes; the in-browser check on `/verify`, the `/integrate` and `/evidence` pages, and the
-  `/api/proof` route; the `/token` and `/roadmap` pages, `/llms.txt`, and the local-only `/deploy` tool. The website
-  parts in that list, all but the local-only `/deploy` tool, run on https://qantera.xyz today; until they are added here
-  they cannot be checked from this repository.
+  builds, signs and sends rounds (the team runs it; its rounds are on chain); the website foundation: layout, header and
+  footer, the wallet dialog, the home page with the live board, and the `/api/board`, `/api/health` and `/api/rpc`
+  routes; the `/rounds` and `/asset/[symbol]` pages with the `/api/rounds` and `/api/asset/[symbol]` routes; the
+  in-browser check on `/verify`, the `/integrate` and `/evidence` pages, and the `/api/proof` route; the `/token` and
+  `/roadmap` pages and `/llms.txt`. The website parts in that list run on https://qantera.xyz today; until they are
+  added here they cannot be checked from this repository.
 - **What the contract does.** `QanteraOracle` accepts a round (Merkle root, prices, validity window, flags, signature)
   only when the root matches the prices and the ML-DSA-44 signature verifies against the registered publisher key.
   Verification runs on chain through `MLDSAKeyFactory` from
   [mldsa-solidity](https://github.com/skalenetwork/mldsa-solidity) v1.0.0 (MIT). The key can only change through a
   rotation signed by the current key, executed after a 48-hour delay.
 - **Deployment status.** `QanteraOracle` and `MLDSAKeyFactory` are deployed on Robinhood Chain and verified (addresses
-  under Contracts), and the publisher key is registered. When this snapshot was taken no round had been posted yet;
-  https://qantera.xyz/rounds shows the live state.
+  under Contracts), and the publisher key is registered. The first round is on chain (block 133214075), and a forged
+  round (TSLA = $1 carrying that round's signature) was refused by the contract with `BadSignature`;
+  https://qantera.xyz/evidence lists both and https://qantera.xyz/rounds shows the live state.
 - **Trust assumption.** One publisher run by the team signs every round. The contract checks the signature, not the
   truth of the price: a wrong price reported by both sources would still be signed. A second independent publisher is
   planned, not built.
@@ -81,7 +81,8 @@ The fork tests read the real stock tokens and Chainlink feeds; they run when a R
   passed.
 - ML-DSA-44 cross-implementation: signatures made with `@noble/post-quantum` 0.7.1 verify in the Solidity verifier on
   both paths; tampered messages, other keys, a non-empty context and HashML-DSA signatures are refused.
-- Not run: anything on mainnet. No round has been posted on Robinhood Chain yet.
+- On mainnet: round 1 posted by the publisher (tx `0x5db7737c…4aef200`), and a forged round reverted with `BadSignature`
+  (tx `0x401cdcdd…e75877c3`), confirmed by replaying it with `eth_call` at the block before.
 
 ## Look at the site
 
@@ -144,9 +145,8 @@ and are not built.
 1. Run `bash setup.sh && forge test` in `contracts/`, then `npm run contracts:artifacts` after `forge build`.
 2. Deploy `MLDSAKeyFactory`, then `QanteraOracle(factory, assets)` with the ten assets from `src/config/assets.ts`; run
    `registerA` and `registerT` on the factory with the publisher public key, then `registerPublisher(publicKey)` on the
-   oracle. A local-only page that does these steps from a connected wallet arrives in a later stage; until then use any
-   tool that sends the compiled bytecode from `src/lib/contracts/bytecode.json` (`scripts/deploy-anvil.mjs` shows the
-   full sequence on a local chain).
+   oracle, with any tool that sends the compiled bytecode from `src/lib/contracts/bytecode.json`
+   (`scripts/deploy-anvil.mjs` shows the full sequence on a local chain).
 3. Run `npm run verify-deployment` with the oracle address and both creation transactions.
 4. The publisher and the site arrive in later stages of this repository.
 
