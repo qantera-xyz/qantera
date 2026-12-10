@@ -136,7 +136,7 @@ Reading the contracts never needs a wallet.
 
 ## Token
 
-$QANT is the Qantera token on Robinhood Chain. Contract address: announced on https://qantera.xyz at launch. It has no
+$QANT is the Qantera token on Robinhood Chain. Contract address: `0x1a5d34edc2aa1e7ac4adf187702aac4f66fb38c3` (shown on https://qantera.xyz/token). It has no
 promised value and is not needed to read prices. Token features (paid faster rounds, paid extra assets) are a concept
 and are not built.
 
